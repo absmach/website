@@ -53,7 +53,7 @@ So the honest summary in late 2026 is: models are good at schematic-level reason
 
 The right-hand column is not a better router. It is a better _loop_: the model proposes in a language a machine can check, the compiler says exactly what is wrong, and the model or a deterministic fix repairs it.
 
-The middle column is a real option, and a capable one: a coding agent with a KiCad MCP server can run ERC and DRC itself and ship a clean board. We put it head to head with Synth on one brief in [a follow-up post](/blog/bare-agent-vs-synth/), and the bare agent finished first.
+The middle column is a real option, and a capable one: a coding agent with a KiCad MCP server can run ERC and DRC itself and ship a clean board.
 
 ![The walkthrough board's Synth source in Synth Enterprise: functional groups, parts from the registry and placement hints](/img/blogs/can-llms-design-pcbs-synth/reviewable-source.webp)
 
@@ -61,7 +61,9 @@ _What the model actually produces in Synth: 208 lines of board source a person c
 
 ## What we saw when models designed real boards
 
-We took the five boards from Synth's public [qualification set](https://github.com/absmach/synth/tree/main/qualification): an I2C sensor node and a protected 12 V power hub (Class A), and a 24 V buck converter, a USB-C dual UART and RS-485 adapter, and a four-layer PT100 RTD front end with a 24-bit ADC and an RP2350 (Class B). Each went from a written brief through Synth Enterprise's agent to an accepted, routed KiCad board.
+We took the five boards from Synth's public [qualification set](https://github.com/absmach/synth/tree/main/qualification): an I2C sensor node and a protected 12 V power hub (Class A), and a 24 V buck converter, a USB-C dual UART and RS-485 adapter, and a four-layer PT100 RTD front end with a 24-bit ADC and an RP2350 (Class B). Each went from a written brief through Synth Enterprise's agent to an accepted revision: a routed KiCad board that Synth Enterprise accepted only once its gates passed on that exact revision. The source compiles with zero ERC errors, every net is routed, KiCad's DRC is clean against the JLCPCB rules, and the exported files are tied to the revision by content hash.
+
+Accepted is not qualified. These are qualification boards, but none of them has completed qualification, and every one is still marked experimental in the [qualification matrix](https://github.com/absmach/synth/blob/main/qualification/matrix.toml). The I2C sensor node's package, for example, records `qualified: false`: independent ERC review, disposition of the DRC warnings, fabrication and DFM review, sourcing review and bench bring-up are all still open. When this post says a board passed, it means Synth's checks passed, not that the board has been built and proven.
 
 The model in the loop was not the bottleneck. Its mistakes were. These are failure modes we logged, each caught by the compiler or the agent's gate rather than by a person:
 
