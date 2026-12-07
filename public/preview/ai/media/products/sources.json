@@ -48,18 +48,19 @@
       "sha256": "17a4a6d149963f899ca49e3834a48c3d9c1c64031c82eed437e7ae26daf6e409"
     },
     {
-      "product": "Motif",
-      "file": "motif-mark.svg",
-      "source_path": "/home/drasko/ideas/clara/preview/assets/motif.svg",
-      "description": "Original Motif geometric M mark. Its canonical path is reused in the abstract brand illustration; no product interface or preview data is displayed.",
-      "processing": "Original standalone SVG preserved; illustration reuses its path with presentation colors.",
-      "sha256": "cdcc307a0ce5b400d52643d95c69c8a0240147b6642dca1a25b86961199fb1c8"
+      "product": "Clara",
+      "file": "clara-mark.svg",
+      "source_url": "https://claragtm.com/assets/clara-bloom.svg",
+      "source_page": "https://claragtm.com/",
+      "description": "Official Clara bloom mark, reused in the brand illustration; no product interface or preview data is displayed.",
+      "processing": "Original standalone SVG preserved; illustration reuses its paths at reduced opacity for the background.",
+      "sha256": "111f79dd233454dbd2a54e30032f177569b4b08ffe4fb5d06833d0fe55ce9454"
     },
     {
       "product": "Atomic",
       "file": "atomic-mark.svg",
-      "source_path": "/home/drasko/ideas/vc/atomic/pitch-deck/assets/atomic.svg",
-      "canonical_component": "/home/drasko/ideas/atomic/apps/atomic_web/lib/atomic_web/components/core_components.ex",
+      "source": "Atomic brand assets (Abstract Machines pitch deck)",
+      "canonical_component": "https://github.com/absmach/atomic/blob/main/apps/atomic_web/lib/atomic_web/components/core_components.ex",
       "description": "Original Atomic orbital logo: three elliptical orbits and a central dot, matching the current product component.",
       "processing": "Original SVG copied unchanged, preserving geometry and violet brand color.",
       "sha256": "3cfd2298d917c7cdd9aa1fe5ac3012966bc4e3178e005175393e2fe762bc56c2"
@@ -68,7 +69,7 @@
       "product": "Synth",
       "file": "/img/products/synth.svg",
       "source_path": "public/img/products/synth.svg",
-      "canonical_source": "/home/drasko/ideas/synth/docs/assets/synth-logo-monochrome.svg",
+      "canonical_source": "https://github.com/absmach/synth/blob/main/docs/assets/synth-logo-monochrome.svg",
       "description": "Original Synth geometric S and SYNTH wordmark, matching the primary logo documented in the product repository.",
       "processing": "Existing transparent logo reused unchanged; rendered in white on the navy illustration with a presentation filter."
     }

@@ -6,7 +6,7 @@ import config from "../astro.config.mjs";
 const products = [
   "atomic",
   "parallax",
-  "motif",
+  "clara",
   "synth",
   "atom",
   "fluxmq",
