@@ -50,7 +50,8 @@
     {
       "product": "Clara",
       "file": "clara-mark.svg",
-      "source_path": "/home/ian/work/clara-website/site/src/assets/clara-bloom.svg",
+      "source_url": "https://claragtm.com/assets/clara-bloom.svg",
+      "source_page": "https://claragtm.com/",
       "description": "Official Clara bloom mark, reused in the brand illustration; no product interface or preview data is displayed.",
       "processing": "Original standalone SVG preserved; illustration reuses its paths at reduced opacity for the background.",
       "sha256": "111f79dd233454dbd2a54e30032f177569b4b08ffe4fb5d06833d0fe55ce9454"
