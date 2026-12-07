@@ -27,9 +27,11 @@ It is a fair question, and the honest answer is not "always use Synth". In [our 
 
 ## What "a bare agent" means here
 
-By a bare agent we mean a general coding agent with KiCad tools and nothing in between: no design language, no part registry of its own, no extra gate. The agent edits the schematic and the board directly, and KiCad's own ERC and DRC are the checks.
+By a bare agent we mean a general coding agent with KiCad tools and nothing in between: no design language and no part registry of its own. The agent edits the schematic and the board directly. The checks are KiCad's own ERC and DRC, plus whatever review tools the MCP server offers. Those are opt-in: the agent decides whether to run them.
 
-This is a real option today. There are several open-source KiCad MCP servers. We used [Konnect](https://github.com/mixelpixx/konnect), a KiCad 10 plugin and MCP server that writes schematics through its own S-expression writer and edits the PCB live through KiCad's IPC API. It is the successor to the widely used [KiCAD-MCP-Server](https://github.com/mixelpixx/KiCAD-MCP-Server), and it is in beta. Others include [kicad-mcp-pro](https://pypi.org/project/kicad-mcp-pro/) and [mcp-server-kicad](https://pypi.org/project/mcp-server-kicad/), and some people simply let the agent script `pcbnew` in Python.
+This is a real option today, and there are several KiCad MCP servers. We used Konnect 0.12.1, built from source at commit `116a207`. It is a KiCad 10 plugin and MCP server that writes schematics through its own S-expression writer and edits the PCB live through KiCad's IPC API, and it is the successor to the widely used [KiCAD-MCP-Server](https://github.com/mixelpixx/KiCAD-MCP-Server). Konnect also ships review tools: a manufacturing check and a design review (`run_design_review`) that runs decoupling, connection, power-rail and DFM audits alongside DRC, and reports INCOMPLETE rather than approval when DRC evidence is missing.
+
+Konnect was open source (AGPL-3.0) when we ran this. Its [GitHub repository](https://github.com/mixelpixx/konnect) has since been archived, and development moved to Konnect-EDA from Orchis.ai, which is closed source: free until 1.0, then paid for businesses. We kept it as the example because it was a capable KiCad MCP server, and the comparison is about the approach, not one product. Open-source alternatives include [kicad-mcp-pro](https://pypi.org/project/kicad-mcp-pro/) and [mcp-server-kicad](https://pypi.org/project/mcp-server-kicad/), and some people simply let the agent script `pcbnew` in Python.
 
 The Synth side is the same agent, given Synth's MCP server instead. It writes `.synth` source, the compiler checks it against a versioned part registry, and Synth places, routes through an external router and exports a KiCad project. This is open-source Synth driven by Claude Code, not the Synth Enterprise agent from our last post, so the timings here are not comparable with the ones there.
 
@@ -89,7 +91,7 @@ If your job is "one small board, on the outline I asked for, today, and I am hap
 
 **It refused to call a board finished when its own gate said no.** This is the one to think about. On the first route, with KiCadRoutingTools, every net was connected. Synth's routing gate rejected the board anyway: its return-path check wants a ground via beside every signal via, and on two layers around a 0.65 mm-pitch TSSOP it could not fit them. Because the route failed validation, Synth exported the unrouted placement and kept the routed attempt in a separate file, rather than hand over a board it could not vouch for. The agent reported, in so many words, "the board is not fabrication-ready yet", and listed why. (This is Synth's routing gate. It is separate from the procurement and cost checks that held back a release in our last post.)
 
-To be fair to the bare agent, that rejection was arguably too strict for this board. Everything on it is slow: I2C at 400 kHz, a UART, GPIO behind 330 Ω resistors. A ground via beside every signal via is a fast-edge rule. The agent said so and marked the nets slow-edge. But the default matters: one toolchain answers "DRC is clean, ship it", and the other answers "these checks passed, this one did not, here is the evidence". We would rather fix an over-strict gate than explain an over-confident one.
+To be fair to the bare agent, that rejection was arguably too strict for this board. Everything on it is slow: I2C at 400 kHz, a UART, GPIO behind 330 Ω resistors. A ground via beside every signal via is a fast-edge rule. The agent said so and marked the nets slow-edge. But the default matters. The bare agent's last checks were DRC at error severity and Konnect's manufacturing check, which answered READY with 60 design-rule warnings still open; Konnect's design review was available but never run. Synth's gate runs whether or not the agent asks, and answers "these checks passed, this one did not, here is the evidence". We would rather fix an over-strict gate than explain an over-confident one.
 
 **What you keep is source.** The Synth design is 272 lines of text, grouped by function. It goes in git, and the next change is a diff a reviewer can read. The bare agent's design _is_ its KiCad files. To change it, an agent or a person has to edit the board again, and to review the change you diff two binary-ish S-expression files or compare screenshots.
 
@@ -104,7 +106,9 @@ To be fair to the bare agent, that rejection was arguably too strict for this bo
 
 Both are defensible. But neither KiCad's ERC nor Synth's compiler knew the brief existed, so the person had to find the deviation in the design notes. That is the job of a reviewer, and it is also the next thing for tools to check.
 
-**"Clean" is a claim about the checks, not the board.** The bare agent reported that nothing overlapped on its schematic. The render shows labels colliding in the power section. Its board has silkscreen running off the edge. Synth's schematic has two blocks of notes printed on top of each other, and its export logged 186 non-blocking DFM findings, mostly thin silkscreen. Neither set of checks covers signal integrity, analog performance or thermal behaviour. We made the same point in [our last post](/blog/can-llms-design-pcbs-synth/): a green tick tells you what was checked, nothing more.
+**"Clean" is a claim about the checks, not the board.** The bare agent reported that nothing overlapped on its schematic. The render shows labels colliding in the power section. Its board has silkscreen running off the edge, and here the check did not miss it: KiCad's DRC reported silkscreen overlap and clearance, but as warnings. The agent's final DRC filtered for errors, Konnect's manufacturing check passed with the warnings open, and the agent never loaded Konnect's design review. Synth's schematic has two blocks of notes printed on top of each other, and its export logged 186 non-blocking DFM findings, mostly thin silkscreen. Neither set of checks covers signal integrity, analog performance or thermal behaviour. We made the same point in [our last post](/blog/can-llms-design-pcbs-synth/): a green tick tells you what was checked, nothing more.
+
+**Neither checked where the clamps went.** The brief asked for a 330 Ω resistor and a 3.3 V zener on every GPIO line. The bare agent put each zener on the header pin, 3 mm from it, with the resistor between the zener and the MCU. Synth's agent put each zener on the MCU side of its resistor, so the resistor limits a fault current, but the zeners landed 23 to 68 mm from the header pins they protect. A clamp that far from the connector leaves a long trace exposed to whatever arrives on the pin. Neither KiCad's checks, Konnect's tools as run, nor Synth's gate looks at clamp-to-connector distance.
 
 ![The bare agent's schematic, grouped by function with design notes](/img/blogs/bare-agent-vs-synth/konnect-schematic.webp)
 
@@ -141,6 +145,7 @@ We would not be doing our job if we only listed the bare agent's weaknesses. Syn
 3. **The brief.** Board size and header pin counts are in the prompt. Synth should hold the design to them, and say so when it cannot. We named the board-size gap in our last post, and it is still open: an `outline` the agent does not declare is a size Synth does not check.
 4. **Coming from KiCad.** Most engineers have a KiCad project already. Until Synth can import one, the bare agent wins by default for them.
 5. **Registry breadth.** A few hundred curated parts covered this board. They will not cover yours.
+6. **Protection placement.** Synth put the GPIO clamps 23 to 68 mm from the header they protect, and nothing flagged it. A clamp belongs at the connector, and the gate should say so.
 
 ## Frequently asked questions
 
@@ -158,7 +163,7 @@ Because it writes the whole design as source and lets the compiler do the placem
 
 ### Is Konnect a competitor?
 
-Not really. It is a good tool for driving KiCad from an agent, and Synth outputs KiCad projects. Konnect is AGPL-3.0 and in beta; we used it as released.
+Not really. It was a good tool for driving KiCad from an agent, and Synth outputs KiCad projects. We used the open-source Konnect 0.12.1 (AGPL-3.0) as released. The project has since moved to Konnect-EDA, which is closed source, so what you can download today may behave differently.
 
 ### Does this prove Synth is better?
 
