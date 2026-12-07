@@ -48,12 +48,12 @@
       "sha256": "17a4a6d149963f899ca49e3834a48c3d9c1c64031c82eed437e7ae26daf6e409"
     },
     {
-      "product": "Motif",
-      "file": "motif-mark.svg",
-      "source_path": "/home/drasko/ideas/clara/preview/assets/motif.svg",
-      "description": "Original Motif geometric M mark. Its canonical path is reused in the abstract brand illustration; no product interface or preview data is displayed.",
-      "processing": "Original standalone SVG preserved; illustration reuses its path with presentation colors.",
-      "sha256": "cdcc307a0ce5b400d52643d95c69c8a0240147b6642dca1a25b86961199fb1c8"
+      "product": "Clara",
+      "file": "clara-mark.svg",
+      "source_path": "/home/ian/work/clara-website/site/src/assets/clara-bloom.svg",
+      "description": "Official Clara bloom mark, reused in the brand illustration; no product interface or preview data is displayed.",
+      "processing": "Original standalone SVG preserved; illustration reuses its paths at reduced opacity for the background.",
+      "sha256": "111f79dd233454dbd2a54e30032f177569b4b08ffe4fb5d06833d0fe55ce9454"
     },
     {
       "product": "Atomic",

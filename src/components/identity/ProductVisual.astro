@@ -17,8 +17,7 @@ const labels: Record<string, string> = {
   atomic:
     "Conceptual Atomic illustration: individual blue modules assembling into a structured whole, suggesting an idea becoming software",
   parallax: "Illustrative comparison of possible system trajectories",
-  motif:
-    "Motif brand illustration with its geometric M mark and the words Clarity, from context",
+  clara: "Clara brand illustration with its geometric mark and the name Clara",
   synth:
     "Conceptual Synth illustration: source notation flowing into abstract layered circuitry",
   atom: "Illustrative identity and access decision workflow",
@@ -143,28 +142,35 @@ const caption = captions[product.visual];
   }
 
   {
-    product.visual === "motif" && (
+    product.visual === "clara" && (
       <svg viewBox="0 0 600 400" fill="none" aria-hidden="true">
-        <path
-          d="M6 52V16L17 9L30 27V45L18 30V52ZM58 52V16L47 9L34 27V45L46 30V52Z"
-          transform="translate(307 40) scale(5.6)"
-          fill="#7797b8"
-          opacity=".3"
-        />
-        <path
-          d="M6 52V16L17 9L30 27V45L18 30V52ZM58 52V16L47 9L34 27V45L46 30V52Z"
-          transform="translate(36 27) scale(.68)"
-          fill="#143b60"
-        />
+        <g transform="translate(340 20) scale(4.6)" opacity=".16">
+          <g>
+            <path d="M32 32C8 32 2 16 10 8s22-2 22 24Z" fill="#5b4fe8" />
+            <path d="M32 32C32 8 48 2 56 10s2 22-24 22Z" fill="#f06445" />
+            <path d="M32 32c24 0 30 16 22 24s-22 2-22-24Z" fill="#5b4fe8" />
+            <path d="M32 32C32 56 16 62 8 54s-2-22 24-22Z" fill="#5b4fe8" />
+            <circle cx="32" cy="32" r="7" fill="#ffd34d" />
+          </g>
+        </g>
+        <g transform="translate(34 24) scale(.62)">
+          <g>
+            <path d="M32 32C8 32 2 16 10 8s22-2 22 24Z" fill="#5b4fe8" />
+            <path d="M32 32C32 8 48 2 56 10s2 22-24 22Z" fill="#f06445" />
+            <path d="M32 32c24 0 30 16 22 24s-22 2-22-24Z" fill="#5b4fe8" />
+            <path d="M32 32C32 56 16 62 8 54s-2-22 24-22Z" fill="#5b4fe8" />
+            <circle cx="32" cy="32" r="7" fill="#ffd34d" />
+          </g>
+        </g>
         <text
-          x="89"
+          x="78"
           y="61"
           fill="#143b60"
           font-size="32"
           font-weight="600"
           letter-spacing="-1"
         >
-          Motif
+          Clara
         </text>
         <text
           x="40"
@@ -173,7 +179,7 @@ const caption = captions[product.visual];
           font-size="44"
           letter-spacing="-1.5"
         >
-          Clarity,
+          Your product.
         </text>
         <text
           x="40"
@@ -182,11 +188,11 @@ const caption = captions[product.visual];
           font-size="44"
           letter-spacing="-1.5"
         >
-          from context.
+          Out in the world.
         </text>
         <path d="M40 325h520" stroke="#7896b2" stroke-opacity=".3" />
         <text x="40" y="355" fill="#536c86" font-size="10" letter-spacing="1.5">
-          PRODUCT KNOWLEDGE, PUT TO WORK.
+          AN AUTONOMOUS MARKETING DEPARTMENT.
         </text>
       </svg>
     )

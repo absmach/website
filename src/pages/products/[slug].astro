@@ -59,6 +59,13 @@ const groupName =
         >
         <div class="dp-hero-actions">
           {
+            product.website && (
+              <a class="dp-button" href={product.website}>
+                Visit {product.name} <ArrowUpRight size={19} />
+              </a>
+            )
+          }
+          {
             product.pricing ? (
               <>
                 <a class="dp-button" href={product.pricing}>
@@ -69,7 +76,10 @@ const groupName =
                 </a>
               </>
             ) : (
-              <a class="dp-button" href={contactUrl}>
+              <a
+                class:list={[product.website ? "dp-inline-link" : "dp-button"]}
+                href={contactUrl}
+              >
                 Let’s talk {product.name} <ArrowUpRight size={19} />
               </a>
             )

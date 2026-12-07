@@ -18,11 +18,12 @@ const siteRedirects = {
   "/preview/ai/company": "/company/",
   "/preview/ai/contact": "/contact/",
   "/preview/ai/work": "/products/",
+  "/products/motif": "/products/clara/",
+  "/preview/ai/work/motif": "/products/clara/",
   ...Object.fromEntries(
     [
       "atomic",
       "parallax",
-      "motif",
       "synth",
       "atom",
       "fluxmq",

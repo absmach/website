@@ -3,7 +3,7 @@ export type ProductGroup = "AI" | "Infrastructure" | "Hardware";
 export type ProductVisualKind =
   | "atomic"
   | "parallax"
-  | "motif"
+  | "clara"
   | "synth"
   | "atom"
   | "fluxmq"
@@ -25,6 +25,7 @@ export interface IdentityProduct {
   visual: ProductVisualKind;
   image?: string;
   pricing?: string;
+  website?: string;
   features: Array<{ title: string; description: string }>;
   workflow: Array<{ title: string; description: string }>;
   related: string[];
@@ -83,7 +84,7 @@ export const products: IdentityProduct[] = [
           "Publish a verified version to its own application runtime and choose how users get access.",
       },
     ],
-    related: ["atom", "motif", "synth"],
+    related: ["atom", "clara", "synth"],
     resources: [
       {
         label: "Arrange an Atomic walkthrough",
@@ -156,37 +157,38 @@ export const products: IdentityProduct[] = [
     ],
   },
   {
-    slug: "motif",
-    name: "Motif",
+    slug: "clara",
+    name: "Clara",
     group: "AI",
-    eyebrow: "AI for go-to-market teams",
-    tagline: "Product knowledge, put to work.",
+    eyebrow: "Autonomous marketing",
+    tagline: "Your product. Out in the world.",
     summary:
-      "Turn product documentation and source material into informed content, with a workflow for review and publishing.",
+      "An autonomous marketing department: agents that plan, create, and publish marketing from your product knowledge, with approvals you control.",
     description:
-      "The most useful product stories begin with knowing the product. Motif builds a knowledge base from documentation, source repositories, and configured sources, then uses that context to support content creation.\n\nIts current foundation covers blog posts, social content, release notes, carousels, and video workflows. The broader direction is an AI-assisted go-to-market team. Motif, previously Clara, is in development; broader sales and revenue workflows remain part of the product direction.",
+      "Clara is an AI marketing team for founders, product marketers, and small teams who need to explain what they are building. It builds a knowledge base from product documentation, source repositories, and configured sources, then uses that context to create marketing in your brand voice.\n\nYou can work with Clara in chat or hand work to agents that run on a schedule or when something happens. Agents plan a calendar of marketing jobs, draft blog posts, social posts, release notes, newsletters, carousels, and video, and publish approved content through your configured channels. Ad campaigns stay switched off until someone approves the spend.",
     stage: "In development",
-    visual: "motif",
+    visual: "clara",
+    website: "https://claragtm.com/",
     features: [
       {
         title: "Start from product knowledge",
         description:
-          "Bring documentation, repositories, and selected sources into a knowledge base that provides context for generation.",
+          "Bring documentation, repositories, and selected sources into a knowledge base that provides context for everything Clara writes.",
+      },
+      {
+        title: "Let agents do the work",
+        description:
+          "Agents run on a schedule or when something happens, planning a calendar of marketing jobs for you to review.",
       },
       {
         title: "Create across formats",
         description:
-          "Develop blog posts, release notes, social posts, and carousels from the same product understanding.",
+          "Develop blog posts, release notes, social posts, newsletters, carousels, and video in your brand voice.",
       },
       {
-        title: "Keep review in the workflow",
+        title: "Stay in control",
         description:
-          "Revise generated material and use approval workflows before publishing through configured integrations.",
-      },
-      {
-        title: "Build a wider picture",
-        description:
-          "Use SEO and search tracking, media discovery, and content workflows as the foundation for broader go-to-market work.",
+          "Set approvals for external actions, publish through your configured channels, and keep ad campaigns off until someone approves the spend.",
       },
     ],
     workflow: [
@@ -196,22 +198,23 @@ export const products: IdentityProduct[] = [
           "Bring in the documentation, repositories, and sources that explain the product.",
       },
       {
-        title: "Develop the story",
+        title: "Plan and create",
         description:
-          "Create and revise material for the format, audience, and purpose you have in mind.",
+          "Chat with Clara or let agents plan and draft marketing for the formats, audience, and purpose you set.",
       },
       {
         title: "Review and publish",
         description:
-          "Review the work, approve it, and publish through your configured channels.",
+          "Approve the work, or let it run on autopilot, and publish through your channels.",
       },
     ],
     related: ["atomic", "atom", "synth"],
     resources: [
       {
-        label: "Arrange a Motif walkthrough",
-        href: "/contact/?product=Motif",
+        label: "Arrange a Clara walkthrough",
+        href: "/contact/?product=Clara",
       },
+      { label: "Visit Clara", href: "https://claragtm.com/" },
       { label: "Meet Abstract Machines", href: "/company/" },
     ],
   },
