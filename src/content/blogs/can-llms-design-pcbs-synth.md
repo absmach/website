@@ -53,7 +53,7 @@ So the honest summary in late 2026 is: models are good at schematic-level reason
 
 The right-hand column is not a better router. It is a better _loop_: the model proposes in a language a machine can check, the compiler says exactly what is wrong, and the model or a deterministic fix repairs it.
 
-The middle column is a real option, and a capable one: a coding agent with a KiCad MCP server can run ERC and DRC itself and ship a clean board.
+The middle column is a real option, and a capable one: a coding agent with a KiCad MCP server can run ERC and DRC itself and ship a clean board. We put it head to head with Synth on one brief in [a follow-up post](/blog/bare-agent-vs-synth/), and the bare agent finished first.
 
 ![The walkthrough board's Synth source in Synth Enterprise: functional groups, parts from the registry and placement hints](/img/blogs/can-llms-design-pcbs-synth/reviewable-source.webp)
 
