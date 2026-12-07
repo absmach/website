@@ -5,7 +5,7 @@ description: "A coding agent with a KiCad MCP server can already design a board.
 date: "2026-12-14"
 author:
   name: "Rodney Osodo"
-  picture: "https://github.com/rodneyosodo.png"
+  picture: "https://avatars.githubusercontent.com/u/28790446?v=4"
 coverImage: "/img/blogs/bare-agent-vs-synth/cover.webp"
 ogImage:
   url: "/img/blogs/bare-agent-vs-synth/cover.webp"

@@ -5,7 +5,7 @@ description: "Frontier models can now drive KiCad and pass schematic benchmarks.
 date: "2026-12-07"
 author:
   name: "Rodney Osodo"
-  picture: "https://github.com/rodneyosodo.png"
+  picture: "https://avatars.githubusercontent.com/u/28790446?v=4"
 coverImage: "/img/blogs/can-llms-design-pcbs-synth/cover.webp"
 ogImage:
   url: "/img/blogs/can-llms-design-pcbs-synth/cover.webp"
