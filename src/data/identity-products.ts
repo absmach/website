@@ -36,9 +36,11 @@ export interface IdentityProduct {
     intro: string;
     href: string;
     linkLabel: string;
+    cta: { title: string; text: string; label: string; href: string };
     boards: Array<{
       title: string;
       summary: string;
+      proof: string;
       image: string;
       alt: string;
       href: string;
@@ -305,14 +307,21 @@ export const products: IdentityProduct[] = [
     showcase: {
       title: "Real boards. Open files.",
       intro:
-        "Boards made with Synth, each with a 3D model, the KiCad files and the prompt behind it. They are engineering drafts: none is fabricated or tested on hardware.",
+        "Each board began as a written brief. Synth compiled it into a routed board and a KiCad project you can open, check and edit. Every board comes with its 3D model, its files and the prompt behind it. They are engineering drafts: none is fabricated or tested on hardware.",
       href: "https://synth.absmach.eu/#showcase",
       linkLabel: "See every board",
+      cta: {
+        title: "What would you build?",
+        text: "Describe a board in plain language and Synth compiles it into a routed board and a KiCad project. Start from the prompt behind any board above, or bring your own.",
+        label: "Request beta access",
+        href: "https://synth.absmach.eu/#beta",
+      },
       boards: [
         {
           title: "Two-zone irrigation controller",
           summary:
             "Switches two solenoid valves from 12 V DC, with soil probe and flow inputs, and protection against reversed power and cable transients.",
+          proof: "43 nets routed · 2 layers · KiCad DRC: 0 errors, 6 warnings",
           image: "/img/synth/showcase/irrigation-controller.webp",
           alt: "Top view of a green circuit board with an STM32 microcontroller, two valve connectors and a buck converter",
           href: "https://synth.absmach.eu/showcase/irrigation-controller/",
@@ -321,6 +330,7 @@ export const products: IdentityProduct[] = [
           title: "Protected 12 V power hub",
           summary:
             "A fuse, a surge clamp and reverse-polarity protection, then 5 V, switched 5 V and 3.3 V outputs on three connectors.",
+          proof: "34 nets routed · 2 layers · KiCad DRC: 0 errors, 80 warnings",
           image: "/img/synth/showcase/protected-power-entry.webp",
           alt: "Top view of a green power-entry circuit board with three output connectors and test points",
           href: "https://synth.absmach.eu/showcase/protected-power-entry/",
@@ -329,6 +339,8 @@ export const products: IdentityProduct[] = [
           title: "USB-C dual UART and RS-485 adapter",
           summary:
             "One USB-C cable gives two serial ports: one for debugging boards and one RS-485 port for industrial gear.",
+          proof:
+            "26 of 26 nets routed · 2 layers · KiCad DRC: 0 errors, 0 warnings",
           image: "/img/synth/showcase/usb-uart.webp",
           alt: "Top view of a small green circuit board with a USB-C receptacle at the top edge and four pin headers along the bottom",
           href: "https://synth.absmach.eu/showcase/usb-uart/",
@@ -337,6 +349,7 @@ export const products: IdentityProduct[] = [
           title: "I2C sensor node",
           summary:
             "Reads temperature, humidity, pressure and gas from a BME680 and keeps data on an EEPROM, run by an STM32G030.",
+          proof: "35 nets routed · 2 layers · KiCad DRC: 0 errors, 57 warnings",
           image: "/img/synth/showcase/i2c-sensor-node.webp",
           alt: "Top view of a green sensor circuit board with a microcontroller, sensor and several headers",
           href: "https://synth.absmach.eu/showcase/i2c-sensor-node/",
@@ -345,6 +358,7 @@ export const products: IdentityProduct[] = [
           title: "Multi-rail compute node",
           summary:
             "A compact 47 x 47 mm board with an STM32F103C8, SPI flash and USB-C, powered from 5 to 12 V DC or USB.",
+          proof: "44 nets routed · 4 layers · KiCad DRC: 0 errors, 7 warnings",
           image: "/img/synth/showcase/multirail-compute-node.webp",
           alt: "Top view of a compact green circuit board with a USB-C receptacle, a buck converter and a microcontroller",
           href: "https://synth.absmach.eu/showcase/multirail-compute-node/",
@@ -353,6 +367,8 @@ export const products: IdentityProduct[] = [
           title: "24 V to 3.3 V buck converter",
           summary:
             "A power module that turns 24 V into 3.3 V at up to 1 A, with a power-good signal on its header.",
+          proof:
+            "13 of 13 nets routed · 4 layers · KiCad DRC: 0 errors, 0 warnings",
           image: "/img/synth/showcase/buck.webp",
           alt: "Top view of a long green power circuit board with an electrolytic capacitor, an inductor and two connectors",
           href: "https://synth.absmach.eu/showcase/buck/",

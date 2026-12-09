@@ -832,3 +832,30 @@
     grid-template-columns: 1fr;
   }
 }
+
+.dp-showcase-grid .dp-showcase-proof {
+  font-size: 0.82rem;
+  color: var(--am-navy);
+  font-weight: 600;
+}
+.dp-showcase-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  margin-top: 28px;
+  padding: 28px 32px;
+  border-radius: 16px;
+  background: #f1f4f9;
+}
+.dp-showcase-cta h3 {
+  margin: 0 0 6px;
+  font-size: 1.4rem;
+}
+.dp-showcase-cta p {
+  margin: 0;
+  max-width: 40rem;
+  color: var(--am-muted);
+  line-height: 1.55;
+}

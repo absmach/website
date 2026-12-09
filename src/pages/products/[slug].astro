@@ -211,11 +211,21 @@ const groupName =
               />
               <h3>{board.title}</h3>
               <p>{board.summary}</p>
+              <p class="dp-showcase-proof">{board.proof}</p>
               <span class="dp-showcase-go">
                 Open the board page <ArrowUpRight size={17} />
               </span>
             </a>
           ))}
+        </div>
+        <div class="dp-showcase-cta">
+          <div>
+            <h3>{product.showcase.cta.title}</h3>
+            <p>{product.showcase.cta.text}</p>
+          </div>
+          <a class="dp-button" href={product.showcase.cta.href}>
+            {product.showcase.cta.label} <ArrowRight size={19} />
+          </a>
         </div>
       </section>
     )
