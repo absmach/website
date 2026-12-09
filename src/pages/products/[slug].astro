@@ -183,6 +183,45 @@ const groupName =
   </section>
 
   {
+    product.showcase && (
+      <section
+        id="boards"
+        class="dp-shell dp-showcase dp-section"
+        aria-labelledby="showcase-title"
+      >
+        <div class="dp-section-heading">
+          <div>
+            <p class="dp-eyebrow">Made with {product.name}</p>
+            <h2 id="showcase-title">{product.showcase.title}</h2>
+          </div>
+          <a class="text-link" href={product.showcase.href}>
+            {product.showcase.linkLabel} <ArrowUpRight size={18} />
+          </a>
+        </div>
+        <p class="dp-showcase-intro">{product.showcase.intro}</p>
+        <div class="dp-showcase-grid">
+          {product.showcase.boards.map((board) => (
+            <a href={board.href}>
+              <img
+                src={board.image}
+                alt={board.alt}
+                width="900"
+                height="640"
+                loading="lazy"
+              />
+              <h3>{board.title}</h3>
+              <p>{board.summary}</p>
+              <span class="dp-showcase-go">
+                Open the board page <ArrowUpRight size={17} />
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  {
     product.slug === "magistrala" && (
       <section
         id="solutions"
