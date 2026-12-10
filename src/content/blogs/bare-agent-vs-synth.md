@@ -116,6 +116,28 @@ Both are defensible. But neither KiCad's ERC nor Synth's compiler knew the brief
 
 _Both schematics are grouped by function and carry their design notes. Both have text collisions that neither tool's checks report._
 
+## A third approach: let the agent build the router
+
+While we were writing this up, EmbeddedCI published [pcb-router](https://github.com/embeddedci-com/pcb-router) (Apache-2.0, alpha). Instead of asking a model to route a board in one shot, its author had Claude build an autorouter and then drive it in a loop: route, run KiCad's DRC, read why each net is still open, change the config or the board, and route again. The router underneath is PathFinder, the negotiated-congestion algorithm FPGA tools use for their own fabric, running A\* searches on a 0.05 mm multilayer grid. It is aimed at the hard end of the problem: BGA escapes, a wide bus between two BGAs on inner layers, and FPGA pin swaps to untangle that bus. Its author used it on an 8-layer M.2 SDR card with two BGAs.
+
+It works at a different layer from both runs above. It does not draw a schematic or place parts; it starts from a placed board. In our terms it could replace Freerouting in the bare agent's flow, or FastRoute in Synth's. So we gave it both placements from this post, with all copper removed, and ran its defaults: `pcb-router plan` for the config, 0.6/0.3 mm vias to match both boards, and `pcb-router run` with 8 jobs. No agent was in the loop and nothing was tuned between runs.
+
+|                                 | Bare agent's placement             | Synth's placement                |
+| ------------------------------- | ---------------------------------- | -------------------------------- |
+| Unconnected before routing      | 110                                | 76                               |
+| Unconnected after               | **0**                              | **2** (both +3V3, at C5 and C10) |
+| Segments, vias                  | 686, 119                           | 516, 91                          |
+| Original router, for comparison | Freerouting: 381 segments, 48 vias | FastRoute: 377 segments, 89 vias |
+| KiCad DRC errors                | 0                                  | 0                                |
+| Wall time                       | 11 min                             | 13 min                           |
+| Parts moved, pins swapped       | none                               | none                             |
+
+Two caveats. These are numbers from its first pass, without the agent loop it was built around. And a two-layer board with no BGA and no inner planes is the opposite of what it is for: it expects power and ground to reach planes through vias. With no inner plane to reach, its finish rounds route power pads as plain tracks, and that is where both open +3V3 connections on Synth's placement come from. We do not read these numbers as a ranking of routers.
+
+What we do take from it is how it reports. It treats its own output as a draft. It never writes the input board, and it lists every part move and pin swap it makes. For each net it could not route, it gives the reason and what to change. It also ran a check neither of our runs had: decoupling caps against the power pins they serve. It flagged C10 at 4.8 mm and C11 at 7.5 mm from their pins against a 3 mm limit on the bare agent's board, and similar cases on Synth's. That is the same kind of check as the clamp-to-connector distance above: a placement relationship, not a connection, and none of our checks covered it.
+
+It also changes the shape of the question this post asks. "Bare agent or compiler" assumes the agent works with tools someone else built. Here the agent built a narrow, deterministic tool for the hard part and then used it. The router is repeatable; the agent writes its config and reads its reports. That is close to the split Synth makes between source the agent writes and a compiler that checks it, applied to routing instead of the whole design.
+
 ## So when should you use which?
 
 **Use a bare agent on KiCad when:**
@@ -164,6 +186,10 @@ Because it writes the whole design as source and lets the compiler do the placem
 ### Is Konnect a competitor?
 
 Not really. It was a good tool for driving KiCad from an agent, and Synth outputs KiCad projects. We used the open-source Konnect 0.12.1 (AGPL-3.0) as released. The project has since moved to Konnect-EDA, which is closed source, so what you can download today may behave differently.
+
+### What about an agent driving a router it built, like pcb-router?
+
+It solves a different part of the problem: routing a placed board, especially one with BGAs and inner planes. On our two-layer board, its defaults routed the bare agent's placement completely and left two power connections open on Synth's, with no DRC errors on either. It could sit behind either toolchain in this post.
 
 ### Does this prove Synth is better?
 
