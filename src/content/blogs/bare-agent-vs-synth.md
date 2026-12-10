@@ -55,6 +55,7 @@ This is one board and one run each. Treat it as a field report, not a benchmark.
 | Final board                                   | 84 × 50 mm, 381 segments, 48 vias, GND pour on the bottom layer                                | 87.1 × 53.1 mm, 377 segments, 89 vias (second pass, routed with the third-party [FastRoute](https://github.com/parisxmas/fastroute) router) |
 | KiCad DRC on the final board                  | 0 errors, 0 unconnected                                                                        | 0 violations, 0 unconnected                                                                                                                 |
 | Agent tool calls                              | 264                                                                                            | 41                                                                                                                                          |
+| Model cost (Opus 5.5, API list price)         | **$9.70**                                                                                      | **$2.95** for the first session; the second routing pass was not logged                                                                     |
 | Steps a person had to do in the KiCad GUI     | 3 (start KiCad with IPC on, open the board, import the routing session) plus one for 3D models | 0                                                                                                                                           |
 | What you keep                                 | KiCad files                                                                                    | 272 lines of `.synth` source + two layout sidecars; KiCad files are build output                                                            |
 | Sourcing                                      | LCSC numbers on every SMD part                                                                 | 2 lines needed a sourcing decision (one TVS with no LCSC listing, one header substitution)                                                  |
@@ -68,6 +69,22 @@ _The bare agent's board. DRC-clean, on the requested outline. Look at the edges,
 ![Synth's board: 87.1 × 53.1 mm, routed with FastRoute](/img/blogs/bare-agent-vs-synth/synth-board.webp)
 
 _Synth's board after the second pass. Also DRC-clean, about 3 mm larger in each direction than the brief asked for, with nearly twice the vias._
+
+## What it cost
+
+Both runs used Claude Opus 5.5. Claude Code records the tokens of every model call in its session transcript, so we priced each run at Anthropic's API list price: $4 per million input tokens, $20 per million output tokens, $8 per million written to the one-hour prompt cache and $0.20 per million read from it.
+
+|                   | Bare agent (Konnect) | Synth (first session) |
+| ----------------- | -------------------- | --------------------- |
+| Model calls       | 120                  | 32                    |
+| Output tokens     | 84,473               | 27,828                |
+| Cache writes      | 329,239 ($2.63)      | 192,827 ($1.54)       |
+| Cached input read | 26.9 M ($5.38)       | 4.2 M ($0.85)         |
+| **Total**         | **$9.70**            | **$2.95**             |
+
+The biggest line is not the model's writing but its reading. Each model call re-reads the whole conversation so far, and the bare agent's conversation grew with every symbol, wire, label and track it placed: 120 calls carrying 264 tool calls, about 27 million tokens of cached context read in total. Synth's agent wrote the design as source once and let the compiler do the rest, so its conversation stayed short.
+
+Two caveats. Synth's second routing pass is not in the transcript, so its real total is somewhat above $2.95. And the bare agent's cost leaves out the person who clicked through KiCad three times. At these sizes neither bill matters next to an engineer's hour; it starts to matter when an agent designs many boards, or redesigns one on every change in CI.
 
 ## Where the bare agent was better
 
@@ -184,6 +201,10 @@ In our run, yes: a DRC-clean, 84 × 50 mm two-layer board with fab files in abou
 ### Is Synth slower?
 
 Synth was faster to a compiling, checkable schematic (3 minutes against about 9) and to a first routed board, but slower to a board it would release, because its routing gate rejected the first one. How long that takes depends mostly on the router.
+
+### How much did each run cost?
+
+At Opus 5.5 list prices, $9.70 for the bare agent and $2.95 for Synth's first session, from the token counts in each run's transcript. Most of the difference is the bare agent re-reading its long, object-by-object conversation on every call.
 
 ### Why did Synth's agent make so many fewer tool calls?
 
