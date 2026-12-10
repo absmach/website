@@ -37,6 +37,16 @@ export interface IdentityProduct {
     href: string;
     linkLabel: string;
     cta: { title: string; text: string; label: string; href: string };
+    ladder: {
+      title: string;
+      intro: string;
+      rows: Array<{
+        title: string;
+        nets: number;
+        layers: number;
+        href: string;
+      }>;
+    };
     boards: Array<{
       title: string;
       summary: string;
@@ -310,6 +320,67 @@ export const products: IdentityProduct[] = [
         "Each board began as a written brief. Synth compiled it into a routed board and a KiCad project you can open, check and edit. Every board comes with its 3D model, its files and the prompt behind it. They are engineering drafts: none is fabricated or tested on hardware.",
       href: "https://synth.absmach.eu/#showcase",
       linkLabel: "See every board",
+      ladder: {
+        title: "From 13 nets to 69",
+        intro:
+          "Nets routed on each board, from a four-layer buck converter to a six-layer FPGA board with external memory. The counts are as recorded for each board. They show the range, not a ranking of difficulty.",
+        rows: [
+          {
+            title: "24 V buck converter",
+            nets: 13,
+            layers: 4,
+            href: "https://synth.absmach.eu/showcase/buck/",
+          },
+          {
+            title: "USB-C dual UART and RS-485",
+            nets: 26,
+            layers: 2,
+            href: "https://synth.absmach.eu/showcase/usb-uart/",
+          },
+          {
+            title: "iCE40 BGA node",
+            nets: 31,
+            layers: 6,
+            href: "https://synth.absmach.eu/showcase/ice40-bga-node/",
+          },
+          {
+            title: "12 V power hub",
+            nets: 34,
+            layers: 2,
+            href: "https://synth.absmach.eu/showcase/protected-power-entry/",
+          },
+          {
+            title: "STM32 sensor node",
+            nets: 35,
+            layers: 2,
+            href: "https://synth.absmach.eu/showcase/i2c-sensor-node/",
+          },
+          {
+            title: "Irrigation controller",
+            nets: 43,
+            layers: 2,
+            href: "https://synth.absmach.eu/showcase/irrigation-controller/",
+          },
+          {
+            title: "Multi-rail compute node",
+            nets: 44,
+            layers: 4,
+            href: "https://synth.absmach.eu/showcase/multirail-compute-node/",
+          },
+          {
+            title: "iCE40 HDMI node",
+            nets: 49,
+            layers: 6,
+            href: "https://synth.absmach.eu/showcase/ice40-hdmi-node/",
+          },
+          {
+            title: "iCE40 and SDRAM node",
+            nets: 69,
+            layers: 6,
+            href: "https://synth.absmach.eu/showcase/ice40-sdram-node/",
+          },
+        ],
+      },
       cta: {
         title: "What would you build?",
         text: "Describe a board in plain language and Synth compiles it into a routed board and a KiCad project. Start from the prompt behind any board above, or bring your own.",

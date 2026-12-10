@@ -218,6 +218,31 @@ const groupName =
             </a>
           ))}
         </div>
+        <div class="dp-ladder">
+          <h3>{product.showcase.ladder.title}</h3>
+          <p>{product.showcase.ladder.intro}</p>
+          <ol>
+            {product.showcase.ladder.rows.map((row) => (
+              <li>
+                <a href={row.href}>
+                  <span class="dp-ladder-name">{row.title}</span>
+                  <span
+                    class="dp-ladder-bar"
+                    role="img"
+                    aria-label={`${row.nets} nets`}
+                  >
+                    <span
+                      style={`width:${((row.nets / 69) * 100).toFixed(1)}%`}
+                    />
+                  </span>
+                  <span class="dp-ladder-value">
+                    {row.nets} nets · {row.layers} layers
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </div>
         <div class="dp-showcase-cta">
           <div>
             <h3>{product.showcase.cta.title}</h3>
