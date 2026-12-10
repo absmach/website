@@ -137,17 +137,17 @@ _Both schematics are grouped by function and carry their design notes. Both have
 
 While we were writing this up, EmbeddedCI published [pcb-router](https://github.com/embeddedci-com/pcb-router) (Apache-2.0, alpha). Instead of asking a model to route a board in one shot, its author had Claude build an autorouter and then drive it in a loop: route, run KiCad's DRC, read why each net is still open, change the config or the board, and route again. The router underneath is PathFinder, the negotiated-congestion algorithm FPGA tools use for their own fabric, running A\* searches on a 0.05 mm multilayer grid. It is aimed at the hard end of the problem: BGA escapes, a wide bus between two BGAs on inner layers, and FPGA pin swaps to untangle that bus. Its author used it on an 8-layer M.2 SDR card with two BGAs.
 
-It works at a different layer from both runs above. It does not draw a schematic or place parts; it starts from a placed board. In our terms it could replace Freerouting in the bare agent's flow, or FastRoute in Synth's. So we gave it both placements from this post, with all copper removed, and ran its defaults: `pcb-router plan` for the config, 0.6/0.3 mm vias to match both boards, and `pcb-router run` with 8 jobs. No agent was in the loop and nothing was tuned between runs.
+It works at a different layer from both runs above. It does not draw a schematic or place parts; it starts from a placed board. In our terms it could replace Freerouting in the bare agent's flow, or FastRoute in Synth's. So we gave it three placements with all copper removed: the two from this post, and the one from a December rerun of the Synth side with the same brief, which Synth routed with KiCadRoutingTools. We ran its defaults: `pcb-router plan` for the config, 0.6/0.3 mm vias to match both boards, and `pcb-router run` with 8 jobs. No agent was in the loop and nothing was tuned between runs.
 
-|                                 | Bare agent's placement             | Synth's placement                |
-| ------------------------------- | ---------------------------------- | -------------------------------- |
-| Unconnected before routing      | 110                                | 76                               |
-| Unconnected after               | **0**                              | **2** (both +3V3, at C5 and C10) |
-| Segments, vias                  | 686, 119                           | 516, 91                          |
-| Original router, for comparison | Freerouting: 381 segments, 48 vias | FastRoute: 377 segments, 89 vias |
-| KiCad DRC errors                | 0                                  | 0                                |
-| Wall time                       | 11 min                             | 13 min                           |
-| Parts moved, pins swapped       | none                               | none                             |
+|                               | Bare agent's placement                     | Synth's placement (November)             | Synth's placement (December rerun)               |
+| ----------------------------- | ------------------------------------------ | ---------------------------------------- | ------------------------------------------------ |
+| Unconnected before routing    | 110                                        | 76                                       | 74                                               |
+| Unconnected after pcb-router  | **0**                                      | **2** (both +3V3, C5 and C10)            | **8**                                            |
+| pcb-router: segments, vias    | 686, 119                                   | 516, 91                                  | 347, 52                                          |
+| The run's own router          | Freerouting: 0 open, 381 segments, 48 vias | FastRoute: 0 open, 377 segments, 89 vias | KiCadRoutingTools: 0 open, 493 segments, 74 vias |
+| KiCad DRC errors (pcb-router) | 0                                          | 0                                        | 0                                                |
+| Wall time (pcb-router)        | 11 min                                     | 13 min                                   | 10 min                                           |
+| Parts moved, pins swapped     | none                                       | none                                     | none                                             |
 
 ![The bare agent's placement routed by pcb-router: every net connected, 119 vias](/img/blogs/bare-agent-vs-synth/pcb-router-konnect-board.webp)
 
@@ -155,7 +155,7 @@ It works at a different layer from both runs above. It does not draw a schematic
 
 _The same two placements as above, routed by pcb-router with its defaults. Compare the copper with the Freerouting and FastRoute boards earlier in the post._
 
-Two caveats. These are numbers from its first pass, without the agent loop it was built around. And a two-layer board with no BGA and no inner planes is the opposite of what it is for: it expects power and ground to reach planes through vias. With no inner plane to reach, its finish rounds route power pads as plain tracks, and that is where both open +3V3 connections on Synth's placement come from. We do not read these numbers as a ranking of routers.
+Two caveats. These are numbers from its first pass, without the agent loop it was built around. And a two-layer board with no BGA and no inner planes is the opposite of what it is for: it expects power and ground to reach planes through vias. With no inner plane to reach, its finish rounds route power pads as plain tracks, and that is where both open +3V3 connections on Synth's placement come from. So, is it better? Not on this board. On all three placements the router each run already used connected every net; pcb-router left 2 and 8 connections open on Synth's two placements, and on the one it finished it used more than twice Freerouting's vias. Every pcb-router result was DRC-clean, and on the December placement it used fewer vias than KiCadRoutingTools, but an open connection is a board you cannot order. We do not read this as a verdict on pcb-router, though: it was built for multilayer boards with BGAs and inner planes, where routers like Freerouting struggle, and we ran it without the agent loop it is designed around. Its own README is modest even there: a dense eight-layer board with two BGAs still ends with 13 to 24 open connections after an hour or more. Whether it beats Synth's routers on that kind of board is a test we have not run yet.
 
 What we do take from it is how it reports. It treats its own output as a draft. It never writes the input board, and it lists every part move and pin swap it makes. For each net it could not route, it gives the reason and what to change. It also ran a check neither of our runs had: decoupling caps against the power pins they serve. It flagged C10 at 4.8 mm and C11 at 7.5 mm from their pins against a 3 mm limit on the bare agent's board, and similar cases on Synth's. That is the same kind of check as the clamp-to-connector distance above: a placement relationship, not a connection, and none of our checks covered it.
 
@@ -216,7 +216,7 @@ Not really. It was a good tool for driving KiCad from an agent, and Synth output
 
 ### What about an agent driving a router it built, like pcb-router?
 
-It solves a different part of the problem: routing a placed board, especially one with BGAs and inner planes. On our two-layer board, its defaults routed the bare agent's placement completely and left two power connections open on Synth's, with no DRC errors on either. It could sit behind either toolchain in this post.
+It solves a different part of the problem: routing a placed board, especially one with BGAs and inner planes. Not on a board like ours. With its defaults it routed the bare agent's placement completely, with more than twice Freerouting's vias, and left 2 and 8 connections open on Synth's two placements, where Synth's own routers left none. It was built for multilayer BGA boards, which we have not tested it on, and it could sit behind either toolchain in this post.
 
 ### Does this prove Synth is better?
 
