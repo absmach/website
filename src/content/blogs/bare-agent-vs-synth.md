@@ -132,6 +132,12 @@ It works at a different layer from both runs above. It does not draw a schematic
 | Wall time                       | 11 min                             | 13 min                           |
 | Parts moved, pins swapped       | none                               | none                             |
 
+![The bare agent's placement routed by pcb-router: every net connected, 119 vias](/img/blogs/bare-agent-vs-synth/pcb-router-konnect-board.webp)
+
+![Synth's placement routed by pcb-router: two +3V3 connections left open, 91 vias](/img/blogs/bare-agent-vs-synth/pcb-router-synth-board.webp)
+
+_The same two placements as above, routed by pcb-router with its defaults. Compare the copper with the Freerouting and FastRoute boards earlier in the post._
+
 Two caveats. These are numbers from its first pass, without the agent loop it was built around. And a two-layer board with no BGA and no inner planes is the opposite of what it is for: it expects power and ground to reach planes through vias. With no inner plane to reach, its finish rounds route power pads as plain tracks, and that is where both open +3V3 connections on Synth's placement come from. We do not read these numbers as a ranking of routers.
 
 What we do take from it is how it reports. It treats its own output as a draft. It never writes the input board, and it lists every part move and pin swap it makes. For each net it could not route, it gives the reason and what to change. It also ran a check neither of our runs had: decoupling caps against the power pins they serve. It flagged C10 at 4.8 mm and C11 at 7.5 mm from their pins against a 3 mm limit on the bare agent's board, and similar cases on Synth's. That is the same kind of check as the clamp-to-connector distance above: a placement relationship, not a connection, and none of our checks covered it.
