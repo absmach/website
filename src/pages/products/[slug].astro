@@ -183,6 +183,80 @@ const groupName =
   </section>
 
   {
+    product.showcase && (
+      <section
+        id="boards"
+        class="dp-shell dp-showcase dp-section"
+        aria-labelledby="showcase-title"
+      >
+        <div class="dp-section-heading">
+          <div>
+            <p class="dp-eyebrow">Made with {product.name}</p>
+            <h2 id="showcase-title">{product.showcase.title}</h2>
+          </div>
+          <a class="text-link" href={product.showcase.href}>
+            {product.showcase.linkLabel} <ArrowUpRight size={18} />
+          </a>
+        </div>
+        <p class="dp-showcase-intro">{product.showcase.intro}</p>
+        <div class="dp-showcase-grid">
+          {product.showcase.boards.map((board) => (
+            <a href={board.href}>
+              <img
+                src={board.image}
+                alt={board.alt}
+                width="900"
+                height="640"
+                loading="lazy"
+              />
+              <h3>{board.title}</h3>
+              <p>{board.summary}</p>
+              <p class="dp-showcase-proof">{board.proof}</p>
+              <span class="dp-showcase-go">
+                Open the board page <ArrowUpRight size={17} />
+              </span>
+            </a>
+          ))}
+        </div>
+        <div class="dp-ladder">
+          <h3>{product.showcase.ladder.title}</h3>
+          <p>{product.showcase.ladder.intro}</p>
+          <ol>
+            {product.showcase.ladder.rows.map((row) => (
+              <li>
+                <a href={row.href}>
+                  <span class="dp-ladder-name">{row.title}</span>
+                  <span
+                    class="dp-ladder-bar"
+                    role="img"
+                    aria-label={`${row.nets} nets`}
+                  >
+                    <span
+                      style={`width:${((row.nets / 69) * 100).toFixed(1)}%`}
+                    />
+                  </span>
+                  <span class="dp-ladder-value">
+                    {row.nets} nets · {row.layers} layers
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div class="dp-showcase-cta">
+          <div>
+            <h3>{product.showcase.cta.title}</h3>
+            <p>{product.showcase.cta.text}</p>
+          </div>
+          <a class="dp-button" href={product.showcase.cta.href}>
+            {product.showcase.cta.label} <ArrowRight size={19} />
+          </a>
+        </div>
+      </section>
+    )
+  }
+
+  {
     product.slug === "magistrala" && (
       <section
         id="solutions"
