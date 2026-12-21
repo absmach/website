@@ -6,9 +6,9 @@ date: "2026-12-21"
 author:
   name: "Rodney Osodo"
   picture: "https://avatars.githubusercontent.com/u/28790446?v=4"
-coverImage: "/img/blogs/propeller-d24-benchmark/cover.png"
+coverImage: "/img/blogs/propeller-d24-benchmark/cover.jpg"
 ogImage:
-  url: "/img/blogs/propeller-d24-benchmark/cover.png"
+  url: "/img/blogs/propeller-d24-benchmark/cover.jpg"
 tags:
   - Propeller
   - WebAssembly
@@ -256,3 +256,5 @@ Propeller is open source at [github.com/absmach/propeller](https://github.com/ab
 ---
 
 _This work was partially supported by the ELASTIC project, which has received funding from the Smart Networks and Services Joint Undertaking (SNS JU) under the European Union's Horizon Europe research and innovation programme under Grant Agreement No 101139067. Views and opinions expressed are those of the author(s) only and do not necessarily reflect those of the European Union or the SNS JU._
+
+_Cover photo: [Taylor Vick](https://unsplash.com/@tvick) on [Unsplash](https://unsplash.com/photos/cable-network-M5tzZtFCOfs)._
