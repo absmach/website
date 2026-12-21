@@ -84,11 +84,11 @@ We report **means ± standard deviations with medians** in the tables; raw JSON 
 
 ### Software versions
 
-The Propeller results use the changes from **PR #322**, released as **Propeller v0.6.4** (release commit `9f0e08a1107cc7e2464ed921fbc81ed0ac39a23d`, tag object `87a7b0dc73aff0b7c48399867a7bf44612b6db69`). The benchmark images were built from the PR #322 head commit `5050f5352fd8aa3ca5c192f014724f8e73ea6542`; the v0.6.4 release commit differs only in release version metadata, so the campaign was not repeated after tagging.
+The Propeller results use the changes released as **Propeller v0.6.4** (release commit `9f0e08a1107cc7e2464ed921fbc81ed0ac39a23d`, tag object `87a7b0dc73aff0b7c48399867a7bf44612b6db69`). The benchmark images were built from the v0.6.4 code line; the release commit differs from the benchmarked code only in release version metadata, so the campaign was not repeated after tagging.
 
 | Component          | Version                                                                                                               |
 | ------------------ | --------------------------------------------------------------------------------------------------------------------- |
-| Propeller          | v0.6.4 (PR #322 code, commit `5050f5352fd8aa3ca5c192f014724f8e73ea6542`)                                              |
+| Propeller          | v0.6.4                                                                                                                |
 | Atom / FluxMQ      | v1.0.0 / v1.0.0                                                                                                       |
 | PostgreSQL / nginx | 18.0-alpine3.22 / 1.31.5-alpine3.24                                                                                   |
 | Embedded runtime   | Wasmtime 50.0.0 crate in Proplet                                                                                      |
@@ -167,7 +167,7 @@ _Figure 3. Propeller execution-pattern latency (ms) for the v0.6.3 adapted 100 m
 | Propeller v0.6.3 adapted (100 ms) | 168.6 ± 9.2 (166.6)    | 0.087 ± 0.003 (0.086)        | 125.3 ± 21.5 (122.9)         | 50.7 ± 1.1 (50.6)       | 81.9 ± 3.8 (81.5)      |
 | **Propeller v0.6.4 default**      | **28.9 ± 15.6 (23.9)** | **0.008 ± 0.021 (0.003)**    | **23.2 ± 1.8 (23.4)**        | **8.7 ± 0.6 (8.5)**     | **21.8 ± 16.4 (18.1)** |
 
-The one-shot path is the clearest demonstration of the PR #322 changes. In v0.6.3, every non-latent start recompiled the Wasm binary, the result path could be delayed by a 100 ms monitoring attach sleep, and QoS 2 control packets could sit behind Nagle's algorithm. v0.6.4 keeps compiled modules keyed by digest, cancels the pending monitoring attach when a short task finishes, and enables `TCP_NODELAY` on the MQTT connection. One-shot latency fell from **168.6 ms** to **28.9 ms**, and repeated latent invokes fell from **50.7 ms** to **8.7 ms**. Latent precompile readiness is now **23.2 ms**, and daemon HTTP readiness is **21.8 ms**. All 20 iterations per pattern succeeded.
+In v0.6.3, every non-latent start recompiled the Wasm binary, the result path could be delayed by a 100 ms monitoring attach sleep, and QoS 2 control packets could sit behind Nagle's algorithm. v0.6.4 keeps compiled modules keyed by digest, cancels the pending monitoring attach when a short task finishes, and enables `TCP_NODELAY` on the MQTT connection. One-shot latency fell from **168.6 ms** to **28.9 ms**, and repeated latent invokes fell from **50.7 ms** to **8.7 ms**. Latent precompile readiness is now **23.2 ms**, and daemon HTTP readiness is **21.8 ms**. All 20 iterations per pattern succeeded.
 
 ### Updating on scale: broadcast tasks close the old gap
 
@@ -192,7 +192,7 @@ For context, the baseline study reported WasmCloud cluster-wide update latency g
 
 ## From v0.6.3 to v0.6.4: what actually changed
 
-The v0.6.4 release contains a focused set of performance changes from PR #322. They address different parts of the deployment path rather than a single bottleneck.
+The v0.6.4 release contains a focused set of performance changes. They address different parts of the deployment path rather than a single bottleneck.
 
 ![Propeller cold-start evolution](/img/blogs/propeller-d24-benchmark/figure5-version-evolution.png)
 
