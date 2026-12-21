@@ -27,7 +27,7 @@ Edge WebAssembly orchestration has a resource problem hiding in plain sight. Run
 
 As part of the [ELASTIC project](https://elasticproject.eu/), we compared three very different answers to that problem: [Propeller](https://www.absmach.eu/products/propeller/), WasmCloud and SpinKube. IMEC's baseline study introduced the comparison in D2.4; AMA then repeated the measurements with the current Propeller implementation, first on v0.6.3 and then on the changes released as **v0.6.4**.
 
-This post walks through the experiment, the results, and what changed between v0.6.3 and v0.6.4. All raw measurements, summaries and reproducibility details are archived in the ELASTIC D2.4 benchmark package.
+This post walks through the experiment, the results, and what changed between v0.6.3 and v0.6.4.
 
 ## At a glance
 
@@ -226,17 +226,6 @@ The steady-state worker also improved: idle worker CPU fell from about **4.0 mCP
 3. **Broadcast tasks are now a practical update mechanism.** Updating 5–100 devices completes in 0.18–1.29 s in this repeat, with control-plane CPU scaling roughly linearly with the number of devices. For very large fleets, watch the control-plane broker and proxy rather than the proplet CPU.
 4. **Choose WasmCloud when the control plane is the scarce resource.** WasmCloud had the lowest idle control-plane memory and CPU in the repeat and its declarative model is mature. Its cold-start and worker CPU costs were higher than Propeller's in this setup.
 5. **Choose SpinKube when Kubernetes integration matters more than footprint.** SpinKube gives you Kubernetes CRDs, scheduling and tooling, at the cost of a heavier worker and slower pod-based deployment in this experiment.
-
-## Reproducibility
-
-The benchmark package contains the runner scripts, per-iteration JSONL files, summary JSON, environment manifests and a SHA-256 manifest:
-
-- Propeller v0.6.4 results: `propeller-pr322-cached/`, `propeller-pr322-uncached/` and `propeller-scale-pr322/` in the D2.4 result package.
-- Previous v0.6.3 repeat: `propeller-stock/`, `propeller-adapted/` and `propeller-scale/`.
-- Reference WasmCloud and SpinKube repeats: `wasmcloud/` and `spinkube/`.
-- Aggregation and figures: `d2.4/analysis/generate_report.py` and the generated Markdown/CSV tables; all raw files are checksummed in `SHA256SUMS`.
-
-Propeller v0.6.4 source is at [github.com/absmach/propeller](https://github.com/absmach/propeller); the release commit is `9f0e08a1107cc7e2464ed921fbc81ed0ac39a23d` and the benchmarked PR #322 head is `5050f5352fd8aa3ca5c192f014724f8e73ea6542`.
 
 ## Limitations and threats to validity
 
